@@ -4,7 +4,17 @@ require_once 'vendor/autoload.php';
 
 $app = new \Slim\Slim();
 
-$db = new mysqli("localhost", "root", "", "webapp");
+//$db = new mysqli("localhost", "root", "", "webapp");
+
+$db = new mysqli(
+    getenv('DB_HOST'),
+    getenv('DB_USER'),
+    getenv('DB_PASSWORD'),
+    getenv('DB_NAME')
+);
+$db->set_charset('utf8mb4');
+
+header('Access-Control-Allow-Origin: http://localhost:3000');
 
 $app->get("/restaurantes", function() use($db, $app) {
 	// sleep(3);
