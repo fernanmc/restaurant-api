@@ -1,0 +1,10 @@
+# Dependencias instaladas por Composer
+/vendor/
+
+# Configuración local y secretos
+/.env
+/.env.*
+!/.env.example
+
+# Copia local del .htaccess antiguo
+/.htaccess.local-disabled
