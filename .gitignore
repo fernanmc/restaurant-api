@@ -8,3 +8,4 @@
 
 # Copia local del .htaccess antiguo
 /.htaccess.local-disabled
+.phpunit.cache/

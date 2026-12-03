@@ -9,7 +9,7 @@ use Slim\Factory\AppFactory;
 require __DIR__ . '/vendor/autoload.php';
 
 $app = AppFactory::create();
-$app->setBasePath('/restaurante/api-v4.php');
+$app->setBasePath('/restaurant/api-v4.php');
 
 $db = new mysqli(
     getenv('DB_HOST'),
@@ -19,7 +19,7 @@ $db = new mysqli(
 );
 $db->set_charset('utf8mb4');
 
-$app->get('/restaurantes', function ($request, $response) use ($db) {
+$app->get('/restaurants', function ($request, $response) use ($db) {
     $query = $db->query('SELECT * FROM restaurantes ORDER BY id DESC');
 
     $result = [
